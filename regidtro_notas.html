@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Notas</title>
+</head>
+<body>
+    <h2>Registro de Notas del Estudiante</h2>
+    <label>nombre del estudie</label>
+    <input type="text" id="nombre"><br><br>
+    <label>matematicas:</label>
+    <input type="number" id="matematicas" step="0.1"><br>
+    <label>lenguaje:</label>
+    <input type="number" id="lenguaje" step="0.1"><br>
+    <label>ciencias:</label>
+    <input tpe="number" id="ciencias" step="0.1"><br>
+    <label>historia:</label>
+    <input type="number" id="historia" step="0.1"><br>
+    <label>ingles:</label>
+    <input type="number" id="ingles" step="0.1"><br>
+    <button onclick="guardarJSON()">Guardar en JSON</button>
+    <script>
+        async function guardarJSON() {
+            const datos = {
+                "nombre": document.getElementById("nombre").value,
+                "matematicas": parseFloat(document.getElementById("matematicas").value),
+                "lenguaje": parseFloat(document.getElementById("lenuaje").value),
+                "ciencias": parseFloat(document.getElementById("ciencias").value),
+                "historia": parseFloat(document.getElementById("historia").value),
+                "ingles": parseFloat(document.getElementById("matematicas").value)
+            };
+            const jsonData = JSON.stringify(datos, null, 2);
+            try {
+                const handle = await window.showSaveFilePicke({
+                    suggestedName: "notas.json",
+                    types: [{ description: "JSON", accept: { "application/json": [".json"] } } ]
+                });
+                const writable = await handle.createWritable();
+                await writable.write(jsonData);
+                await writable.close();
+                alert("Archivo notas.json guardado correctamente");
+            } catch (error) {
+                alert("No se pudo guardarel archivo");
+            }
+        }
+    </script>
+
+</body>
+</html>
